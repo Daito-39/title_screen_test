@@ -1,0 +1,188 @@
+[gd_scene format=3 uid="uid://cue6hweov01bl"]
+
+[ext_resource type="Script" uid="uid://cbdsm68vky5wg" path="res://title_screen.gd" id="1_fqm6y"]
+[ext_resource type="PackedScene" uid="uid://byjrm6lw7ulua" path="res://Title_Screen_Menu.tscn" id="1_hgv8g"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_riqys"]
+size = Vector3(15, 0.5, 15)
+
+[sub_resource type="BoxMesh" id="BoxMesh_bhunq"]
+size = Vector3(1.2072754, 2.9730225, 0.001)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_bhunq"]
+
+[sub_resource type="TorusMesh" id="TorusMesh_bhunq"]
+
+[sub_resource type="Animation" id="Animation_fqm6y"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Meshes/MeshInstance3D:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-1.0471976, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Meshes/PlayCharacter:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-4, 1.2, 5)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Meshes/Node3D:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_c4ju3"]
+resource_name = "option_spin"
+length = 2.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Meshes/MeshInstance3D:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1, 1.5, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-1.0471976, 0, 0), Vector3(-1.0471976, 1.5707964, 0), Vector3(-1.0471976, 3.1415927, 0), Vector3(-1.0471976, 4.712389, 0), Vector3(-1.0471976, 6.2831855, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_11v75"]
+resource_name = "quit_door"
+length = 1.5
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Meshes/Node3D:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.75, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 2.1362576, 0), Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_ysckh"]
+resource_name = "start_jump"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Meshes/PlayCharacter:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(-4, 1.2, 5), Vector3(-4, 1.5, 5), Vector3(-4, 1.2, 5)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_dijn8"]
+_data = {
+&"RESET": SubResource("Animation_fqm6y"),
+&"option_spin": SubResource("Animation_c4ju3"),
+&"quit_door": SubResource("Animation_11v75"),
+&"start_jump": SubResource("Animation_ysckh")
+}
+
+[node name="Project" type="Node3D" unique_id=915694566 node_paths=PackedStringArray("StartLight", "OpsLight", "QuitLight")]
+script = ExtResource("1_fqm6y")
+StartLight = NodePath("Lights/StartLight")
+OpsLight = NodePath("Lights/OptionsLight")
+QuitLight = NodePath("Lights/ExitLight")
+
+[node name="Meshes" type="Node3D" parent="." unique_id=1352175065]
+
+[node name="Floor" type="MeshInstance3D" parent="Meshes" unique_id=1147164707]
+mesh = SubResource("BoxMesh_riqys")
+
+[node name="DoorWall2" type="MeshInstance3D" parent="Meshes" unique_id=818627199]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 1, -7.4995)
+mesh = SubResource("BoxMesh_bhunq")
+
+[node name="PlayCharacter" type="MeshInstance3D" parent="Meshes" unique_id=1948121364]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 1.2, 5)
+mesh = SubResource("CapsuleMesh_bhunq")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Meshes" unique_id=134629326]
+transform = Transform3D(0.595, 0, 0, 0, 0.2975, 0.5152852, 0, -0.5152852, 0.2975, 2, 1, 0)
+mesh = SubResource("TorusMesh_bhunq")
+
+[node name="Node3D" type="Node3D" parent="Meshes" unique_id=2060266167]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.210661, 0.97032166, -7.49928)
+
+[node name="DoorWall" type="MeshInstance3D" parent="Meshes/Node3D" unique_id=1551738476]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.59981203, 0.019189835, 0)
+mesh = SubResource("BoxMesh_bhunq")
+
+[node name="Lights" type="Node3D" parent="." unique_id=1211300510]
+
+[node name="StartLight" type="SpotLight3D" parent="Lights" unique_id=1928185017]
+transform = Transform3D(1, 0, 0, 0, -0.25881907, 0.9659258, 0, -0.9659258, -0.25881907, -4, 5, 3)
+visible = false
+light_energy = 5.0
+spot_angle = 18.556726
+
+[node name="OptionsLight" type="SpotLight3D" parent="Lights" unique_id=1612591151]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 2, 5, 0)
+visible = false
+spot_angle = 18.556726
+
+[node name="ExitLight" type="SpotLight3D" parent="Lights" unique_id=1340165651]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -3.575674, 5, -6.7441387)
+visible = false
+spot_angle = 18.556726
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Lights" unique_id=2137270487]
+transform = Transform3D(1, 0, 0, 0, 0.23846363, 0.9711514, 0, -0.9711514, 0.23846363, 0, 7.8994412, 2.6885705)
+
+[node name="CameraPositions" type="Node3D" parent="." unique_id=1408200940]
+
+[node name="StartPos" type="Node3D" parent="CameraPositions" unique_id=899048114]
+transform = Transform3D(-1, -2.262668e-08, 8.444392e-08, 0, 0.9659258, 0.25881904, -8.742278e-08, 0.25881904, -0.9659258, -2, 3, 1)
+
+[node name="Camera3D" type="Camera3D" parent="CameraPositions/StartPos" unique_id=444733201]
+
+[node name="OptionPos" type="Node3D" parent="CameraPositions" unique_id=353847783]
+transform = Transform3D(-4.371139e-08, 0.25881904, -0.9659258, 0, 0.9659258, 0.25881904, 1, 1.131334e-08, -4.222196e-08, -1, 2, -2)
+
+[node name="Camera3D" type="Camera3D" parent="CameraPositions/OptionPos" unique_id=396379701]
+
+[node name="QuitPos" type="Node3D" parent="CameraPositions" unique_id=22096437]
+transform = Transform3D(1, 0, 0, 0, 0.9659258, 0.25881904, 0, -0.25881904, 0.9659258, -5, 2, -4)
+
+[node name="Camera3D" type="Camera3D" parent="CameraPositions/QuitPos" unique_id=1258901972]
+
+[node name="Control" parent="." unique_id=1508722801 instance=ExtResource("1_hgv8g")]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=634747713]
+libraries/ = SubResource("AnimationLibrary_dijn8")
+
+[connection signal="mouse_entered" from="Control" to="." method="_on_control_mouse_entered"]
+[connection signal="selection_entered" from="Control" to="." method="_on_control_selection_entered"]
+[connection signal="selection_exited" from="Control" to="." method="_on_control_selection_exited"]

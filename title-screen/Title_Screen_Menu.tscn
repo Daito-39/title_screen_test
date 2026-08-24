@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://byjrm6lw7ulua"]
+
+[ext_resource type="Script" uid="uid://lo75bml1151u" path="res://title_screen_menu.gd" id="1_fllbl"]
+
+[node name="Control" type="Control" unique_id=1508722801]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_fllbl")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1852879408]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -131.0
+offset_right = 120.0
+grow_vertical = 0
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_bottom = 30
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1069332832]
+layout_mode = 2
+
+[node name="Start" type="Button" parent="MarginContainer/VBoxContainer" unique_id=57576632]
+layout_mode = 2
+focus_neighbor_top = NodePath("../Quit")
+focus_neighbor_bottom = NodePath("../Options")
+text = "Start"
+
+[node name="Options" type="Button" parent="MarginContainer/VBoxContainer" unique_id=414595933]
+layout_mode = 2
+focus_neighbor_top = NodePath("../Start")
+focus_neighbor_bottom = NodePath("../Quit")
+text = "Options"
+
+[node name="Quit" type="Button" parent="MarginContainer/VBoxContainer" unique_id=318191036]
+layout_mode = 2
+focus_neighbor_top = NodePath("../Options")
+focus_neighbor_bottom = NodePath("../Start")
+text = "Quit"
+
+[connection signal="focus_entered" from="MarginContainer/VBoxContainer/Start" to="." method="_on_start_focus_entered"]
+[connection signal="focus_exited" from="MarginContainer/VBoxContainer/Start" to="." method="_on_start_focus_exited"]
+[connection signal="mouse_entered" from="MarginContainer/VBoxContainer/Start" to="." method="_on_start_focus_entered"]
+[connection signal="mouse_exited" from="MarginContainer/VBoxContainer/Start" to="." method="_on_start_focus_exited"]
+[connection signal="focus_entered" from="MarginContainer/VBoxContainer/Options" to="." method="_on_options_focus_entered"]
+[connection signal="focus_exited" from="MarginContainer/VBoxContainer/Options" to="." method="_on_options_focus_exited"]
+[connection signal="mouse_entered" from="MarginContainer/VBoxContainer/Options" to="." method="_on_options_focus_entered"]
+[connection signal="mouse_exited" from="MarginContainer/VBoxContainer/Options" to="." method="_on_options_focus_exited"]
+[connection signal="focus_entered" from="MarginContainer/VBoxContainer/Quit" to="." method="_on_quit_focus_entered"]
+[connection signal="focus_exited" from="MarginContainer/VBoxContainer/Quit" to="." method="_on_quit_focus_exited"]
+[connection signal="mouse_entered" from="MarginContainer/VBoxContainer/Quit" to="." method="_on_quit_focus_entered"]
+[connection signal="mouse_exited" from="MarginContainer/VBoxContainer/Quit" to="." method="_on_quit_focus_exited"]
